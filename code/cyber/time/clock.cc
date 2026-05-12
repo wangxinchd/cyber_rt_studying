@@ -19,6 +19,7 @@
 #include "cyber/common/global_data.h"
 #include "cyber/common/log.h"
 #include "cyber/common/util.h"
+#include "cyber/common/time_conversion.h"
 
 namespace apollo {
 namespace cyber {
@@ -87,6 +88,10 @@ void Clock::SetNow(const Time& now) {
     return;
   }
   clock->mock_now_ = now;
+
+  AINFO << "clock set time, now time: "
+        << apollo::cyber::common::TimestampToString(now.ToNanosecond()) << ", "
+        << now.ToNanosecond() << " ns";
 }
 
 }  // namespace cyber

@@ -35,9 +35,9 @@
             "program": "${workspaceFolder}/install/bin/mainboard",
             "args": [
                 "-d",
-                "${workspaceFolder}/install/examples/class01_test_mainboard/dag/test_writer.dag",
+                "${workspaceFolder}/install/examples/class01_test_mainboard/dag/class01_test_mainboard_reader.dag",
                 "-d",
-                "${workspaceFolder}/install/examples/class01_test_mainboard/dag/test_reader.dag"
+                "${workspaceFolder}/install/examples/class01_test_mainboard/dag/class01_test_mainboard_writer.dag"
             ],
             "stopAtEntry": false,
             "sourceFileMap": {
@@ -52,14 +52,18 @@
                 {
                     "name": "CYBER_PATH",
                     "value": "${workspaceFolder}/install/examples/class01_test_mainboard/"
+                },
+                {
+                    "name": "CYBER_DOMAIN_ID",
+                    "value": "0"
                 }
             ],
             "externalConsole": false,
             "MIMode": "gdb",
             "setupCommands": [
                 {
-                    "text": "-enable-pretty-printing",
-                },
+                    "text": "-gdb-set non-stop on"
+                }
             ],
             "miDebuggerPath": "/usr/bin/gdb",
         }

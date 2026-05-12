@@ -23,6 +23,9 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <chrono>
+#include <iomanip>
+#include <sstream>
 
 namespace apollo {
 namespace cyber {
@@ -135,6 +138,32 @@ inline std::string UnixSecondsToString(
   std::vector<char> buff(length, '\0');
   strftime(buff.data(), length, format_str.c_str(), ret);
   return std::string(buff.data());
+}
+
+inline std::string TimestampToString(uint64_t timestamp_ns) {
+    using namespace std::chrono;
+
+    // 1. 纳秒 → time_point
+    system_clock::time_point tp{nanoseconds(timestamp_ns)};
+
+    // 2. 转成 time_t（秒）
+    std::time_t tt = system_clock::to_time_t(tp);
+
+    // 3. 转 tm（线程安全）
+    std::tm tm_time;
+    localtime_r(&tt, &tm_time);   // Linux 推荐
+
+    // 4. 计算毫秒部分
+    auto duration = tp.time_since_epoch();
+    auto seconds_part = duration_cast<seconds>(duration);
+    auto ms = duration_cast<milliseconds>(duration - seconds_part).count();
+
+    // 5. 格式化字符串
+    std::ostringstream oss;
+    oss << std::put_time(&tm_time, "%Y-%m-%d %H:%M:%S")
+        << "." << std::setw(3) << std::setfill('0') << ms;
+
+    return oss.str();
 }
 
 }  // namespace common

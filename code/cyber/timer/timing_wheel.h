@@ -67,6 +67,8 @@ class TimingWheel {
  private:
   inline uint64_t GetWorkWheelIndex(const uint64_t index) {
     return index & (WORK_WHEEL_SIZE - 1);
+    // 等价于 index % WORK_WHEEL_SIZE ，注意 WORK_WHEEL_SIZE 必须是 2 的幂（比如 8、16、32、64）
+    // index / WORK_WHEEL_SIZE 的余数
   }
   inline uint64_t GetAssistantWheelIndex(const uint64_t index) {
     return index & (ASSISTANT_WHEEL_SIZE - 1);

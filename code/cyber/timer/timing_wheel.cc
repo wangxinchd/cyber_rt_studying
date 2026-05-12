@@ -79,7 +79,7 @@ void TimingWheel::AddTask(const std::shared_ptr<TimerTask>& task,
                           static_cast<uint64_t>(std::ceil(
                               static_cast<double>(task->next_fire_duration_ms) /
                               TIMER_RESOLUTION_MS));
-  if (work_wheel_index >= WORK_WHEEL_SIZE) {
+  if (work_wheel_index >= WORK_WHEEL_SIZE) { // 周期 > 1024ms 辅助轮参与 
     auto real_work_wheel_index = GetWorkWheelIndex(work_wheel_index);
     task->remainder_interval_ms = real_work_wheel_index;
     auto assistant_ticks = work_wheel_index / WORK_WHEEL_SIZE;
@@ -98,7 +98,7 @@ void TimingWheel::AddTask(const std::shared_ptr<TimerTask>& task,
       ADEBUG << "add task to assistant wheel. index : "
              << assistant_wheel_index;
     }
-  } else {
+  } else { // 周期 ≤ 1024ms  辅助轮不参与
     work_wheel_[work_wheel_index].AddTask(task);
     ADEBUG << "add task [" << task->timer_id_
            << "] to work wheel. index :" << work_wheel_index;
@@ -106,6 +106,7 @@ void TimingWheel::AddTask(const std::shared_ptr<TimerTask>& task,
 }
 
 void TimingWheel::Cascade(const uint64_t assistant_wheel_index) {
+  // Cascade 级联
   auto& bucket = assistant_wheel_[assistant_wheel_index];
   std::lock_guard<std::mutex> lock(bucket.mutex());
   auto ite = bucket.task_list().begin();
@@ -121,7 +122,7 @@ void TimingWheel::Cascade(const uint64_t assistant_wheel_index) {
 void TimingWheel::TickFunc() {
   Rate rate(TIMER_RESOLUTION_MS * 1000000);  // ms to ns
   while (running_) {
-    Tick();
+        Tick();
     // AINFO_EVERY(1000) << "Tick " << TickCount();
     tick_count_++;
     rate.Sleep();

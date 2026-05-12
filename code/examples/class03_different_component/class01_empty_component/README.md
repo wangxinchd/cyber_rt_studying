@@ -89,3 +89,51 @@ module_config {
 ```bash
 cyber_channel list | grep channel
 ```
+
+# GDB 调试命令
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "g++ build and debug active file",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/install/bin/mainboard",
+            "args": [
+                "-d",
+              "${workspaceFolder}/install/examples/class03_different_component/class01_empty_component/dag/class03_loc.dag",
+            ],
+            "stopAtEntry": false,
+            "sourceFileMap": {
+                "/proc/self/cwd": "${workspaceFolder}"
+            },
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "LD_LIBRARY_PATH",
+                    "value": "${workspaceFolder}/install/lib:${workspaceFolder}/code/env/lib:"
+                },
+                {
+                    "name": "CYBER_PATH",
+                    "value": "${workspaceFolder}/install/examples/class03_different_component/class01_empty_component/"
+                },
+                {
+                    "name": "CYBER_DOMAIN_ID",
+                    "value": "0"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "text": "-enable-pretty-printing",
+                },
+            ],
+            "miDebuggerPath": "/usr/bin/gdb",
+        }
+    ]
+}
+```
+
