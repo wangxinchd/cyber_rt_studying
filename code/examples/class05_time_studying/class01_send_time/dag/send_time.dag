@@ -1,0 +1,11 @@
+
+module_config {
+    module_library : "/mnt/sd_data/git_project/sim_plan/sim_plan/cyber_rt_studying/install/lib/libtest_reader.so"
+    timer_components {
+        class_name : "SendTimeComponent"
+        config {
+            name : "SendTimeComponent"
+            interval : 10
+        }
+    }
+}

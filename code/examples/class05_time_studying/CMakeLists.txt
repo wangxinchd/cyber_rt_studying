@@ -1,0 +1,2 @@
+add_subdirectory(class01_send_time)
+add_subdirectory(class02_manual_send_time)

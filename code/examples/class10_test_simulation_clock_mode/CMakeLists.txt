@@ -1,0 +1,1 @@
+add_subdirectory(class10_01_test_mode_conf)
