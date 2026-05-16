@@ -15,6 +15,7 @@ bool ReaderComponent::Proc(const std::shared_ptr<Chatter>& msg) {
   AINFO << "Reader received: seq=" << msg->seq()
         << ", content=" << msg->content()
         << ", recv_count=" << recv_count_;
+  google::FlushLogFiles(google::GLOG_INFO);
   return true;
 }
 

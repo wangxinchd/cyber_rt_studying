@@ -1,4 +1,5 @@
-include_directories(/usr/include/python3.6)
+include_directories(${PYTHON_INCLUDE_DIR})
+set(CYBER_PYTHON_LIB ${PYTHON_LIBRARY})
 
 add_library(_cyber_wrapper SHARED 
   py_cyber.cc

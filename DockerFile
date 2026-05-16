@@ -36,3 +36,4 @@ WORKDIR /home/${user}
 CMD ["/bin/bash"]
 
 # docker build -f ./DockerFile -t cyber_rt_build:0.1 .
+# docker run -it --name=cyber_20260515 --privileged=true --shm-size=10240M --pids-limit=25000 -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:ro -v /mnt/sd_data/git_project:/mnt/sd_data/git_project cyber_rt_build:0.1 /bin/bash

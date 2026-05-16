@@ -178,6 +178,7 @@ class Node {
   Node(const std::string& node_name,
                 const std::string& name_space = "");
 
+ private:
   std::string node_name_;
   std::string name_space_;
 

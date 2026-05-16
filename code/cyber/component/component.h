@@ -51,7 +51,7 @@ using apollo::cyber::proto::RoleAttributes;
  * @tparam M3 the fourth message.
  * @warning The Init & Proc functions need to be overloaded, but don't want to
  * be called. They are called by the CyberRT Frame.
- *
+ * 给所有特化版本提供统一声明基础
  */
 template <typename M0 = NullType, typename M1 = NullType,
           typename M2 = NullType, typename M3 = NullType>
@@ -147,7 +147,7 @@ bool Component<M0, NullType, NullType, NullType>::Process(
   return Proc(msg);
 }
 
-inline bool Component<NullType, NullType, NullType>::Initialize(
+inline bool Component<NullType, NullType, NullType, NullType>::Initialize(
     const ComponentConfig& config) {
   node_.reset(new Node(config.name()));
   LoadConfigFiles(config);
@@ -186,7 +186,7 @@ bool Component<M0, NullType, NullType, NullType>::Initialize(
   auto func = [self](const std::shared_ptr<M0>& msg) {
     auto ptr = self.lock();
     if (ptr) {
-      ptr->Process(msg);
+      ptr->Process(msg);  // 这里其实就是 Component<M0> 单通道的 proc 函数
     } else {
       AERROR << "Component object has been destroyed.";
     }
@@ -198,6 +198,7 @@ bool Component<M0, NullType, NullType, NullType>::Initialize(
     reader = node_->CreateReader<M0>(reader_cfg);
   } else {
     reader = node_->CreateReader<M0>(reader_cfg, func);
+    // 仿真模式下，数据来了就直接在回调里处理；现实模式下，数据来了先进入调度器，通过协程和时间对齐机制统一处理。
   }
 
   if (reader == nullptr) {
@@ -207,6 +208,7 @@ bool Component<M0, NullType, NullType, NullType>::Initialize(
   readers_.emplace_back(std::move(reader));
 
   if (cyber_unlikely(!is_reality_mode)) {
+    // 仿真模式下，直接返回，不再执行后面的调度逻辑。
     return true;
   }
 

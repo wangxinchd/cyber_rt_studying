@@ -77,6 +77,8 @@ class Clock {
    */
   static ClockMode mode();
 
+  static bool IsMockMode();
+
   /**
    * @brief This is for mock clock mode only. It will set the timestamp
    * for the mock clock with UNIX timestamp in seconds.

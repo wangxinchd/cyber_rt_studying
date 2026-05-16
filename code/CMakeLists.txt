@@ -2,13 +2,17 @@ cmake_minimum_required(VERSION 3.5.1)
 
 project(cyber VERSION 1.1.0)
 
+set(PYTHON_EXECUTABLE /usr/lib/python3.6/bin/python3.6)
+set(PYTHON_INCLUDE_DIR /usr/lib/python3.6/include/python3.6m)
+set(PYTHON_LIBRARY /usr/lib/python3.6/lib/libpython3.6m.so)
+
+
 set(CMAKE_CXX_STANDARD 14)
 set(TARGET_NAME ${PROJECT_NAME})
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-#set(CYBER_PYTHON_PATH "lib/python3.6/site-packages/cyber/python")
-#set(CYBER_PYTHON_INTERNAL_PATH "${CYBER_PYTHON_PATH}/internal")
-#set(CYBER_PYTHON_PROTOBUF_PATH "lib/python3.6/site-packages/cyber/proto")
-#set(CYBER_PYTHON_LIB "/usr/lib/python3.6/config-3.6m-x86_64-linux-gnu/libpython3.6.so")
+set(CYBER_PYTHON_PATH "lib/python3.6/site-packages/cyber/python")
+set(CYBER_PYTHON_INTERNAL_PATH "${CYBER_PYTHON_PATH}/internal")
+set(CYBER_PYTHON_PROTOBUF_PATH "lib/python3.6/site-packages/cyber/proto")
 
 enable_language(ASM)
 
@@ -40,6 +44,14 @@ link_directories(
     ${Glog_LIBRARY_DIRS}
     ${Gflags_LIBRARY_DIRS}
 )
+
+message(" ============== find 3rdparty lib start ============== ")
+message(" fastcdr: ${fastcdr_LIB_DIR}")
+message(" fastrtps: ${fastrtps_LIB_DIR}")
+message(" Protobuf: ${Protobuf_INCLUDE_DIRS}, ${Protobuf_LIBRARIES_DIRS}")
+message(" Glog: ${Glog_LIBRARY_DIRS}")
+message(" Gflags: ${Gflags_LIBRARY_DIRS}")
+message(" ============== find 3rdparty lib end ============== ")
 
 aux_source_directory("cyber/proto/" CYBER_PROTO_SRCS)
 
@@ -103,7 +115,7 @@ set_target_properties(mainboard PROPERTIES RUNTIME_OUTPUT_DIRECTORY "bin/")
 
 
 add_subdirectory(cyber/examples)
-#add_subdirectory(cyber/python)
+add_subdirectory(cyber/python)
 add_subdirectory(cyber/tools)
 
 add_subdirectory(examples)
@@ -229,28 +241,37 @@ install(FILES ${CMAKE_BINARY_DIR}/setup.zsh ${CMAKE_BINARY_DIR}/setup.bash ${CMA
 )
 
 # cyber python api 
-#file(COPY cyber/python/
-#  DESTINATION ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PATH}
-#)
-#install(DIRECTORY ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PATH}/
-#  DESTINATION ${CYBER_PYTHON_PATH}
-#  FILES_MATCHING
-#  PATTERN "*.py"
-#)
+file(COPY cyber/python/
+ DESTINATION ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PATH}
+)
+
+install(DIRECTORY ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PATH}/
+ DESTINATION ${CYBER_PYTHON_PATH}
+ FILES_MATCHING
+ PATTERN "*.py"
+)
+
+install(
+  DIRECTORY ${CMAKE_BINARY_DIR}/cyber/proto/
+  DESTINATION ${CYBER_PYTHON_PROTOBUF_PATH}
+  FILES_MATCHING
+  PATTERN "*.py"
+)
+
 
 # cyber python protobuf
-#file(WRITE ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/__init__.py "import os\n")
-#file(APPEND ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/__init__.py "import sys\n")
-#file(APPEND ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/__init__.py "sys.path.insert(0, #os.path.abspath(os.path.dirname(__file__)))\n")
-#file(COPY cyber/proto/
-#  DESTINATION ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}
-#  FILES_MATCHING
-#  PATTERN "*.py"
-#)
+file(WRITE ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/__init__.py "import os\n")
+file(APPEND ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/__init__.py "import sys\n")
+file(APPEND ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/__init__.py "sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))\n")
+file(COPY cyber/proto/
+ DESTINATION ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}
+ FILES_MATCHING
+ PATTERN "*.py"
+)
 
-#install(DIRECTORY ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/
-#  DESTINATION ${CYBER_PYTHON_PROTOBUF_PATH}
-#)
+install(DIRECTORY ${CMAKE_BINARY_DIR}/${CYBER_PYTHON_PROTOBUF_PATH}/
+ DESTINATION ${CYBER_PYTHON_PROTOBUF_PATH}
+)
 
 # install 
 install(TARGETS ${TARGET_NAME} mainboard

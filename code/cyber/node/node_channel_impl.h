@@ -168,6 +168,8 @@ auto NodeChannelImpl::CreateWriter(const proto::RoleAttributes& role_attr)
 
   RETURN_VAL_IF_NULL(writer_ptr, nullptr);
   RETURN_VAL_IF(!writer_ptr->Init(), nullptr);
+
+  std::this_thread::sleep_for(std::chrono::seconds(1));
   return writer_ptr;
 }
 

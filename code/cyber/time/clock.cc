@@ -80,6 +80,12 @@ ClockMode Clock::mode() {
   return clock->mode_;
 }
 
+bool Clock::IsMockMode() {
+  auto clock = Instance();
+  AtomicReadLockGuard lg(clock->rwlock_);
+  return clock->mode_ == ClockMode::MODE_MOCK;
+}
+
 void Clock::SetNow(const Time& now) {
   auto clock = Instance();
   AtomicWriteLockGuard lg(clock->rwlock_);

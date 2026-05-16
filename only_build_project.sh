@@ -37,8 +37,8 @@ echo " ========== end printf env ========== "
 
 
 cd "${curr_path}/code"
-env/bin/protoc -I=cyber/proto/ --cpp_out=cyber/proto cyber/proto/*.proto
-env/bin/protoc -I=cyber/examples/proto/ --cpp_out=cyber/examples/proto cyber/examples/proto/*.proto
+env/bin/protoc -I=cyber/proto/ --cpp_out=cyber/proto --python_out=cyber/proto cyber/proto/*.proto
+env/bin/protoc -I=cyber/examples/proto/ --cpp_out=cyber/examples/proto --python_out=cyber/examples/protocyber/examples/proto/*.proto
 if [ ! -d "build" ]; then
     mkdir -p build
 fi

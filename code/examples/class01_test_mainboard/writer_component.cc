@@ -18,10 +18,12 @@ bool WriterComponent::Proc() {
   auto msg = std::make_shared<Chatter>();
   msg->set_timestamp(Time::Now().ToNanosecond());
   msg->set_seq(seq_++);
-  msg->set_content("Hello from planning!");
+  msg->set_content("Hello from WriterComponent topic: channel/class01_test!");
 
   writer_->Write(msg);
   AINFO << "Writer sent seq=" << msg->seq();
+  // 刷新日志，确保日志能及时输出
+  google::FlushLogFiles(google::GLOG_INFO);
 
   return true;
 }

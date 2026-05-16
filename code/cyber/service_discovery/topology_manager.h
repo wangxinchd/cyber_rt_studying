@@ -60,6 +60,19 @@ using ServiceManagerPtr = std::shared_ptr<ServiceManager>;
  * fast-rtps' Participant to communicate. It can broadcast Join or Leave
  * messages of those elements. Also, you can register you own `ChangeFunc` to
  * monitor topology change
+ *
+ * 在 Cyber 中的这些元素——Node、Channel、Service、Writer、Reader、Client 和 Server——它们之间的关系由
+ * Topology（拓扑） 来表示。你可以把它想象成一张有向图——Node 是 Server / Client / Writer / Reader
+ * 的容器。而 Writer / Reader / Server / Client 是这张图中的顶点（节点）Channel
+ * 是一条边（Edge），表示数据从 Writer 流向 Reader。Service 也是一条边（Edge），表示从 Server 指向
+ * Client。因此我们把：Writer 和 Server 称为“上游（Upstream）”，Reader 和 Client
+ * 称为“下游（Downstream）”。为了生成这张图，我们使用
+ * TopologyManager（拓扑管理器）。它有三个子管理器——NodeManager：用于在拓扑中查找和管理
+ * Nodes；ChannelManager：用于查找 Channel，以及对应的 Writer 和
+ * Reader；ServiceManager用于查找 Service，以及对应的 Server 和 Client。TopologyManager 使用
+ * Fast-RTPS 的 Participant（参与者）
+ * 来进行通信。它可以广播这些元素的加入（Join）或离开（Leave）消息。同时，你也可以注册你自己的
+ * `ChangeFunc` 来监控拓扑变化。
  */
 class TopologyManager {
  public:

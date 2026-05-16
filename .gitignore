@@ -21,6 +21,10 @@ install/setup.bash
 install/setup.zsh
 install/share/
 install/examples
+install/*
+
+env_depend/Python-3.6.15
+
 *.log
 *.INFO
 *.log.INFO*

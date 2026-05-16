@@ -91,6 +91,7 @@ cyber_channel list | grep channel
 ```
 
 # GDB 调试命令
+localization的单独启动
 
 ```json
 {
@@ -103,7 +104,7 @@ cyber_channel list | grep channel
             "program": "${workspaceFolder}/install/bin/mainboard",
             "args": [
                 "-d",
-              "${workspaceFolder}/install/examples/class03_different_component/class01_empty_component/dag/class03_loc.dag",
+                "${workspaceFolder}/install/examples/class03_different_component/class01_empty_component/dag/class03_loc.dag",
             ],
             "stopAtEntry": false,
             "sourceFileMap": {
@@ -111,6 +112,18 @@ cyber_channel list | grep channel
             },
             "cwd": "${workspaceFolder}",
             "environment": [
+                {
+                    "name": "GLOG_logtostderr",
+                    "value": "1"
+                },
+                {
+                    "name": "GLOG_v",
+                    "value": "2"
+                },
+                {
+                    "name": "GLOG_minloglevel",
+                    "value": "0"
+                },
                 {
                     "name": "LD_LIBRARY_PATH",
                     "value": "${workspaceFolder}/install/lib:${workspaceFolder}/code/env/lib:"
@@ -128,8 +141,8 @@ cyber_channel list | grep channel
             "MIMode": "gdb",
             "setupCommands": [
                 {
-                    "text": "-enable-pretty-printing",
-                },
+                    "text": "-gdb-set non-stop on"
+                }
             ],
             "miDebuggerPath": "/usr/bin/gdb",
         }

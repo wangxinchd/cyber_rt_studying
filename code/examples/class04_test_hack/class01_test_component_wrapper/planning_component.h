@@ -7,6 +7,14 @@
 #include "cyber/component/component_wrapper.h"
 #include "proto/class02.pb.h"
 
+/*
+  这个代码主要是展示劫持功能的实现，ComponentWrapper 通过继承 Component，并重写 Initialize
+  方法，在其中创建了 NodeWrapper（带劫持功能）。GetNode 方法返回 NodeWrapper
+  指针，确保劫持生效。这样，在 ComponentWrapper 中创建 Reader 时，会正确绑定到
+  NodeWrapper::CreateReader，从而实现劫持功能。
+
+*/
+
 namespace apollo {
 namespace cyber {
 namespace examples {
