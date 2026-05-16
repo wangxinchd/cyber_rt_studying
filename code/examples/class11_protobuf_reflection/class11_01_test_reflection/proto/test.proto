@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message Test {
+  int32 bar = 1;
+  string foo = 2;
+}
